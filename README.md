@@ -12,4 +12,4 @@ Implementasi real-time ETL untuk memproses aliran data transaksi, mendeteksi inv
 ## Cara Menjalankan:
 1. Siapkan 3 topics pada UI Kafka-> `transactions`, `transaction_valid`, `transaction_dlq`
 2. Jalankan event producer -> `python producer/producer.py`
-3. Jalankan pyspark streaming -> `spark-submit --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.3.0,org.apache.spark:spark-streaming-kafka-0-10-assembly_2.12:3.3.0 spark_streaming.py`
+3. Jalankan pyspark streaming -> `python streaming/spark_streaming_job.py`

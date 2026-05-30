@@ -6,12 +6,19 @@ from confluent_kafka import Producer
 
 # producer configuration
 producer_config = {
-  "bootstrap.servers": "kafka:9092"
+  "bootstrap.servers": "localhost:9092"
 }
 
 # create producer, define topic & last_event
 producer = Producer(producer_config)
 topic = "transactions"
+
+def delivery_report(err, msg):
+  if err is not None:
+    print(f"Delivery failed for event: {msg.value().decode('utf-8')}, error: {err}")
+  else:
+    print(f"Event delivered to {msg.topic()} [{msg.partition()}] at offset {msg.offset()}")
+
 last_event = None
 
 # function to generate events based on type
@@ -76,7 +83,7 @@ try:
       event = generate_event("valid_event")
       print(f"[VALID] Delivering valid event: {event}")
     
-    producer.produce(topic, json.dumps(event).encode("utf-8"))
+    producer.produce(topic, json.dumps(event).encode("utf-8"), callback=delivery_report)
     
     producer.poll(0)
     time.sleep(random.uniform(1.0, 2.0))
